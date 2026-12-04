@@ -35,3 +35,30 @@ form{display:grid;justify-items:start;gap:8px;margin:12px 0}input{max-width:100%
   .field img { width: 128px; }
   .field figcaption { max-width: 16ch; }
 }
+
+nav { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.guide-fold { border-top: 2px solid var(--line); padding: 8px 0; }
+.guide-fold > summary { font-size: 17px; }
+.atlas-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px 12px; }
+.atlas-controls label { font-size: 12px; }
+.atlas-controls select { display: block; width: 100%; min-height: 36px; font: inherit; font-size: 14px; color: #262626; background: white; border: 1px solid #999; border-radius: 3px; }
+#districts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; }
+#districts button { min-height: 52px; border: 1px solid #8c9f92; border-radius: 4px; background: #f0f6ef; color: #223e32; font-weight: bold; cursor: pointer; }
+#districts button[aria-pressed=true] { background: #244e41; color: white; }
+#districts small { display: block; font-weight: normal; }
+.map-key, #pin-info { font-size: 13px; }
+#plot { position: relative; width: 100%; max-width: 100%; margin: auto; background: #dce5dc; }
+#streets { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+#pins { position: absolute; inset: 0; background-image: linear-gradient(to right,#fff9 1px,transparent 1px),linear-gradient(to bottom,#fff9 1px,transparent 1px); background-size: var(--cell-x) var(--cell-y); }
+.map-pin { position: absolute; transform: translate(-50%,-50%); border: 1.5px solid #fff; box-shadow: 0 0 0 1px #202020; background: #114778; color: white; border-radius: 50%; min-width: 19px; height: 19px; font: bold 11px Arial; padding: 0 2px; cursor: pointer; }
+.map-pin.cover { background: #765400; border-radius: 4px 9px; }
+.map-pin.extra { background: #145333; border-radius: 2px; }
+.map-pin:hover,.map-pin:focus-visible,.map-pin[aria-pressed=true] { z-index: 1; outline: 3px solid #ffda44; }
+#pin-info { border-left: 3px solid var(--line); padding-left: 8px; }
+#spot-list { padding-left: 28px; } #spot-list button { background: none; border: none; text-align: left; color: #702342; text-decoration: underline; cursor:pointer; padding: 4px 0; }
+.item-tips { padding-left: 20px; } .item-tips li { margin: 6px 0; }
+#districts button { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:6px 2px 4px; }
+.district-preview { position:relative; display:block; height:68px; margin:0 auto 4px; max-width:100%; background-size:100% 100%; }
+.district-preview i { position:absolute; width:4px; height:4px; transform:translate(-50%,-50%); border-radius:50%; background:#67c8ff; box-shadow:0 0 0 .6px #111; }
+.district-preview i.cover { background:#ffe85c; } .district-preview i.extra { background:#91ff8b; }
+@media(max-width:440px){.district-preview{height:48px}}

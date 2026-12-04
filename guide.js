@@ -20,3 +20,20 @@ for (const link of choices) link.addEventListener('click',event => {
   history.replaceState(null,'',link.hash);
 });
 addEventListener('hashchange',readRoute);
+
+function openLinkedGuide() {
+  const target = document.getElementById(location.hash.slice(1));
+  const fold = target?.closest('.guide-fold');
+  if (fold) {
+    fold.open = true;
+    target.scrollIntoView();
+  }
+}
+for (const link of document.querySelectorAll('nav a')) {
+  link.addEventListener('click', () => {
+    const target = document.querySelector(link.hash);
+    if (target?.matches('.guide-fold')) target.open = true;
+  });
+}
+addEventListener('hashchange', openLinkedGuide);
+openLinkedGuide();
