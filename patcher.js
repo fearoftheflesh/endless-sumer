@@ -51,8 +51,8 @@ function applyBps(source, patch) {
 
 const expected = {
   source: '63305cc741b7177299b3777f80dc553600bf9c1b96a5701daa32744ea90a46db',
-  patch: 'bf700bc457280be7810403f09c034503026d5582c59eb9702cfe86663abeab96',
-  target: '016faa11f6433556880ab9ad77b76c7d95cb838d3a71be60fe7b05f44fc6121a'
+  patch: '79878b716c35c51b597ac08df23457f6b4ac24d2f3c46c9e7af788c14fcd4226',
+  target: '8dad7cbcb801388ccf84e97c0046b51edd68e2834e49b39f2214d44652c4a21b'
 };
 async function hash(data) {
   if (!globalThis.crypto?.subtle) throw Error('Open the site over HTTPS, localhost, or use the standalone HTML in a current browser.');
