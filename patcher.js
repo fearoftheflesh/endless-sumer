@@ -59,8 +59,8 @@ function applyBps(source, patch) {
 
 const expected = {
   source: '63305cc741b7177299b3777f80dc553600bf9c1b96a5701daa32744ea90a46db',
-  patch: '2053839159038478ab8cfdff4e0393d5c571485658d6c7cd4056f75a67f336ba',
-  target: '900480b002eb60d2fb61866b21986d2dc686208f99326aeda533283499ebfe7e',
+  patch: '3423db1c0562ec4690eb3ae02214d30e525047053d51a8476a744587c5343908',
+  target: 'fcc9b626c948e880960c59e930d1c126221759fee8bf6a20ab336495262a62e5',
 };
 async function hash(data) {
   if (!globalThis.crypto?.subtle)
