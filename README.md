@@ -1,4 +1,5 @@
-# Urusei Yatsura: Endless Summer
+# Urusei Yatsura: Endless Summer English Translation
+## I am sorry for resorting to GPT for assistance here.
 Static English fan translation site, local ROM patcher and spoiler-light route guide for GitHub Pages.
 
 ## Publish a new English patch
