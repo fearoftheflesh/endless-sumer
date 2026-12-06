@@ -38,7 +38,7 @@ form.addEventListener('submit', async (event) => {
     return;
   }
   if (!feedbackEndpoint) {
-    const issue = new URL('https://github.com/fearoftheflesh/endless-sumer/issues/new');
+    const issue = new URL('https://github.com/fearoftheflesh/endless-summer/issues/new');
     issue.searchParams.set(
       'title',
       categories[category] + ' — ' + message.split('\n')[0].slice(0, 65),
