@@ -132,20 +132,20 @@
             <a
               class="btn line"
               id="bps"
-              href="assets/Endless_Summer_English_QC_v2.bps"
-              download="Endless_Summer_English_QC_v2.bps"
+              href="assets/current.bps"
+              download="Endless_Summer_English.bps"
               >Download the BPS patch</a
             >
             <p class="fine">
-              December 6, 2026 QC build · 4.55 MiB<br />Includes translated dialogue, menus, graphics
+              Includes translated dialogue, menus, graphics
               and in-game captions for Lum’s 61 voice clips.
             </p>
-            <details>
+            <details id="verification">
               <summary>File verification</summary>
               <p>SHA-256 · clean Japanese ROM</p>
               <code>63305cc741b7177299b3777f80dc553600bf9c1b96a5701daa32744ea90a46db</code>
               <p>SHA-256 · English BPS</p>
-              <code>3423db1c0562ec4690eb3ae02214d30e525047053d51a8476a744587c5343908</code>
+              <code id="patch-hash">Loading…</code>
             </details>
           </aside>
         </div>
@@ -507,7 +507,7 @@
     <script src="map-data.js"></script>
     <script src="map.js"></script>
     <script src="guide.js"></script>
-    <script src="patcher.js?v=3423db1c"></script>
+    <script src="patcher.js?v=single-file"></script>
     <script type="module" src="feedback/form.mjs"></script>
   </body>
 </html>

@@ -1,8 +1,24 @@
+const crcTable = Uint32Array.from({length: 256}, (_, byte) => {
+  let value = byte;
+  for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
+  return value >>> 0;
+});
+
+function crc32(bytes) {
+  let value = 0xffffffff;
+  for (const byte of bytes) value = crcTable[(value ^ byte) & 255] ^ (value >>> 8);
+  return (value ^ 0xffffffff) >>> 0;
+}
+
 // BPS1 uses biased variable-length integers and relative offsets for copy actions.
 function applyBps(source, patch) {
   const end = patch.length - 12;
   if (end < 7 || String.fromCharCode(...patch.subarray(0, 4)) !== 'BPS1')
     throw Error('Invalid BPS header.');
+  const footer = new DataView(patch.buffer, patch.byteOffset + end, 12);
+  if (crc32(patch.subarray(0, -4)) !== footer.getUint32(8, true))
+    throw Error('Patch checksum mismatch. Download the patch again.');
+  if (crc32(source) !== footer.getUint32(0, true)) throw Error('Source checksum mismatch.');
   let pos = 4;
   function number() {
     let value = 0,
@@ -54,14 +70,22 @@ function applyBps(source, patch) {
     written += length;
   }
   if (pos !== end || written !== size) throw Error('Incomplete patch.');
+  if (crc32(target) !== footer.getUint32(4, true)) throw Error('Output checksum mismatch.');
   return target;
 }
 
-const expected = {
-  source: '63305cc741b7177299b3777f80dc553600bf9c1b96a5701daa32744ea90a46db',
-  patch: '3423db1c0562ec4690eb3ae02214d30e525047053d51a8476a744587c5343908',
-  target: 'fcc9b626c948e880960c59e930d1c126221759fee8bf6a20ab336495262a62e5',
-};
+const sourceHash = '63305cc741b7177299b3777f80dc553600bf9c1b96a5701daa32744ea90a46db';
+async function fetchPatch() {
+  const response = await fetch(document.querySelector('#bps').href, {cache: 'no-cache'});
+  if (!response.ok) throw Error('Could not load the English patch. Retry the download.');
+  return new Uint8Array(await response.arrayBuffer());
+}
+document.querySelector('#verification').addEventListener('toggle', async (event) => {
+  if (!event.currentTarget.open) return;
+  const label = document.querySelector('#patch-hash');
+  try { label.textContent = await hash(await fetchPatch()); }
+  catch (error) { label.textContent = error.message; }
+});
 async function hash(data) {
   if (!globalThis.crypto?.subtle)
     throw Error(
@@ -100,19 +124,12 @@ document.querySelector('#patch-form').onsubmit = async (event) => {
     statusLine.textContent = 'Checking the cartridge dump…';
     const source = new Uint8Array(await file.arrayBuffer()),
       digest = await hash(source);
-    if (digest === expected.target) throw Error('This ROM already has the current English patch.');
-    if (digest !== expected.source)
+    if (digest !== sourceHash)
       throw Error(
         'This file does not match the clean Japanese release. Start with an unmodified AURJ dump.',
       );
     statusLine.textContent = 'Applying the English patch…';
-    const response = await fetch(document.querySelector('#bps').href);
-    if (!response.ok) throw Error('Could not load the BPS patch. Retry or download it separately.');
-    const patch = new Uint8Array(await response.arrayBuffer());
-    if ((await hash(patch)) !== expected.patch)
-      throw Error('Patch verification failed. Refresh the page and retry.');
-    const target = applyBps(source, patch);
-    if ((await hash(target)) !== expected.target) throw Error('Output verification failed.');
+    const target = applyBps(source, await fetchPatch());
     outputUrl = URL.createObjectURL(new Blob([target], { type: 'application/octet-stream' }));
     result.href = outputUrl;
     result.hidden = false;
