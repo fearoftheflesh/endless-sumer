@@ -1,25 +1,26 @@
 const choices = Array.from(document.querySelectorAll('.pick'));
 const panels = Array.from(document.querySelectorAll('.route-card'));
 function showRoute(name) {
-  const selected = panels.find(panel => panel.id === name) || panels[0];
+  const selected = panels.find((panel) => panel.id === name) || panels[0];
   for (const panel of panels) panel.hidden = panel !== selected;
   for (const link of choices) {
-    if (link.hash === '#' + selected.id) link.setAttribute('aria-current','true');
+    if (link.hash === '#' + selected.id) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
 }
 function readRoute() {
   const name = location.hash.slice(1);
-  if (panels.some(panel => panel.id === name)) showRoute(name);
+  if (panels.some((panel) => panel.id === name)) showRoute(name);
 }
 showRoute(location.hash.slice(1));
-for (const link of choices) link.addEventListener('click',event => {
-  event.preventDefault();
-  const name = link.hash.slice(1);
-  showRoute(name);
-  history.replaceState(null,'',link.hash);
-});
-addEventListener('hashchange',readRoute);
+for (const link of choices)
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    const name = link.hash.slice(1);
+    showRoute(name);
+    history.replaceState(null, '', link.hash);
+  });
+addEventListener('hashchange', readRoute);
 
 function openLinkedGuide() {
   const target = document.getElementById(location.hash.slice(1));

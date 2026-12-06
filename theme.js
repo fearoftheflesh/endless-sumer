@@ -2,7 +2,9 @@
   const key = 'endless-summer-theme';
   const preference = window.matchMedia('(prefers-color-scheme: dark)');
   let override = null;
-  try { override = localStorage.getItem(key); } catch {}
+  try {
+    override = localStorage.getItem(key);
+  } catch {}
   let button;
 
   function apply() {
@@ -17,7 +19,7 @@
 
   apply();
   preference.addEventListener('change', apply);
-  window.addEventListener('storage', event => {
+  window.addEventListener('storage', (event) => {
     if (event.key === key || event.key === null) {
       override = event.newValue;
       apply();
@@ -29,7 +31,9 @@
     apply();
     button.addEventListener('click', () => {
       override = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(key, override); } catch {}
+      try {
+        localStorage.setItem(key, override);
+      } catch {}
       apply();
     });
   });
