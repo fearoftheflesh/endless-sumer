@@ -23,7 +23,7 @@ function showHint() {
 showHint();
 form.elements.category.addEventListener('change', showHint);
 if (feedbackEndpoint) {
-  button.textContent = 'Send to the team';
+  button.textContent = 'Send feedback';
   document.querySelector('#feedback-destination').textContent =
     'Your message goes to the project’s Discord channel. No ROM or save file is sent.';
 }

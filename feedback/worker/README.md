@@ -1,12 +1,14 @@
 # Enable Discord feedback
 
-The site initially opens a prefilled, public GitHub issue for the player to review.
-To receive private submissions in Discord, deploy this directory to your Cloudflare account.
+The live site already points to the project's Worker. To set or replace its Discord
+webhook on Windows, download and extract [Setup-Discord.zip](https://raw.githubusercontent.com/fearoftheflesh/endless-summer/main/feedback/worker/Setup-Discord.zip)
+and double-click `Setup-Discord.cmd`. With Node.js installed, the launcher runs Cloudflare's official Wrangler
+secret prompt. Without Node.js, it opens the Cloudflare dashboard and shows the equivalent steps.
+Use the Cloudflare account that owns `endless-summer-feedback`. The launcher exits after setup.
 
-1. In Discord, replace the previously shared webhook with a new one for the desired channel.
-2. From this directory, run `npx wrangler@4 login` and `npx wrangler@4 deploy`.
-3. Run `npx wrangler@4 secret put DISCORD_WEBHOOK_URL`. Paste the replacement URL at the secret prompt.
-4. Set `feedbackEndpoint` in the site's `feedback/config.mjs` to your deployed HTTPS Worker URL followed by `/feedback`. Publish that change to GitHub Pages.
+For a fresh deployment, run `npx wrangler@4 deploy` in this directory first, then run the launcher.
+If your deployed hostname changes, update the public URL in `feedback/config.mjs` on the site branches.
+The Discord webhook belongs only in the Worker's `DISCORD_WEBHOOK_URL` secret.
 
 The Worker filters the message before forwarding it. Within one hour, it allows five attempts per
 address, then rate-limits. Three flagged messages or twelve total attempts in the same hour
